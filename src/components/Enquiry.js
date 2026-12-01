@@ -88,11 +88,18 @@ export default function Enquiry() {
           {status === "done" ? (
             <div className="enquiry__success">
               <TickIcon width="40" height="40" />
-              <h3>Thank you, {values.name.trim().split(" ")[0]}.</h3>
-              <p>
-                Your enquiry{serviceLabel ? ` about ${serviceLabel.toLowerCase()}` : ""} has been
-                submitted with the contact address <strong>{values.email.trim()}</strong>.
-              </p>
+              <h3>{ENQUIRY_ENDPOINT ? `Thank you, ${values.name.trim().split(" ")[0]}.` : "Not sent yet"}</h3>
+              {ENQUIRY_ENDPOINT ? (
+                <p>
+                  Your enquiry{serviceLabel ? ` about ${serviceLabel.toLowerCase()}` : ""} has been
+                  sent. We will reply to <strong>{values.email.trim()}</strong>.
+                </p>
+              ) : (
+                <p>
+                  Your details look complete, but online enquiries are not connected yet, so nothing has
+                  been sent. Please contact KMR Associates directly.
+                </p>
+              )}
               <button type="button" className="btn btn--light" onClick={reset}>
                 Send another enquiry
               </button>
@@ -172,6 +179,9 @@ export default function Enquiry() {
                 {status === "sending" ? "Sending…" : "Submit Enquiry"}
                 <ArrowRightIcon />
               </button>
+              {!ENQUIRY_ENDPOINT && (
+                <p className="form__note">Online enquiries are not connected yet; submitting does not send a message.</p>
+              )}
             </form>
           )}
         </div>
